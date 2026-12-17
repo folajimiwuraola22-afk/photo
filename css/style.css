@@ -496,6 +496,8 @@ section{position:relative}
   .booking-summary{position:static}
 }
 @media(max-width:640px){
+  .about-grid>*{min-width:0}
+  .icon-link-cards{grid-template-columns:1fr}
   .section-pad{padding:60px 0}
   .topbar{display:none}
   .hero{min-height:560px}

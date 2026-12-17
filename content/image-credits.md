@@ -8,24 +8,26 @@ and for provenance). Accessed **1 December 2026**.
 > Note: the versions currently in `images/` are preview-resolution (approx.
 > 500–1125 px, the build sandbox blocks direct CDN downloads). Run
 > **`bash scripts/fetch-fullres.sh`** to replace all 13 with full-resolution
-> originals of the **exact same photos** (verified Pexels photo IDs), keeping
-> filenames, aspect ratios and web optimisation.
+> originals of the **exact same photos** (verified Pexels photo IDs — each ID
+> below was checked against its Pexels photo page), keeping filenames, aspect
+> ratios and web optimisation. Photo-page links use the stable
+> `pexels.com/photo/<id>` form, which Pexels redirects to the canonical page.
 
-| Site file | Used for | Pexels photo page | License |
-|---|---|---|---|
-| `images/hero-1.jpg` | Home hero — Market & Consumer Research | https://www.pexels.com/photo/vibrant-african-market-scene-with-shoppers-36827828/ (photo id 38968336, Lagos, Nigeria) | Pexels License |
-| `images/hero-2.jpg` | Home hero — Fieldwork & Data Collection | https://www.pexels.com/photo/35845537/ (community meeting) | Pexels License |
-| `images/hero-3.jpg` | Home hero — Monitoring & Evaluation | https://www.pexels.com/photo/discussion-in-office-12899117 | Pexels License |
-| `images/about-team.jpg` | Feature strip + About page banner | https://www.pexels.com/photo/people-sitting-at-a-table-having-a-meeting-7793988/ | Pexels License |
-| `images/about-main.jpg` | About intro + Home about section | https://www.pexels.com/photo/12903133/ (discussion in office series) | Pexels License |
-| `images/service-market.jpg` | Market Research | https://www.pexels.com/photo/vibrant-african-market-scene-with-fresh-produce-40045541/ | Pexels License |
-| `images/service-consumer.jpg` | Consumer Research | https://www.pexels.com/photo/36827828/ (African street market with shoppers) | Pexels License |
-| `images/service-qualitative.jpg` | Qualitative Research | https://www.pexels.com/photo/african-women-engaging-in-conversation-indoors-30690397/ (Lagos, Nigeria) | Pexels License |
-| `images/service-quantitative.jpg` | Quantitative Research | https://www.pexels.com/photo/african-man-working-on-laptop-in-modern-setting-35372208/ (photo id 5792867) | Pexels License |
-| `images/service-social.jpg` | Social Research | https://www.pexels.com/photo/7490944/ (two women in discussion) | Pexels License |
-| `images/service-monitoring.jpg` | Monitoring & Evaluation | https://www.pexels.com/photo/3869651/ (group of women in business discussion, photo id 3894375) | Pexels License |
-| `images/service-fieldwork.jpg` | Fieldwork & Data Collection | https://www.pexels.com/photo/36827830/ (street market scene) | Pexels License |
-| `images/coverage-africa.jpg` | Coverage section (Home + About) | https://www.pexels.com/photo/30541313/ (tea plantation worker) | Pexels License |
+| Site file | Used for | Pexels photo (verified ID) | Original size | License |
+|---|---|---|---|---|
+| `images/hero-1.jpg` | Home hero — Market & Consumer Research | [38968336](https://www.pexels.com/photo/38968336/) — "Vibrant Market Scene in Lagos, Nigeria" (Tosin Ayano) | 4032×2268 | Pexels License |
+| `images/hero-2.jpg` | Home hero — Fieldwork & Data Collection | [35845537](https://www.pexels.com/photo/35845537/) — traditional gathering of men in colourful attire, Nigeria | — | Pexels License |
+| `images/hero-3.jpg` | Home hero — Monitoring & Evaluation | [12903133](https://www.pexels.com/photo/12903133/) — "Employees Sitting at Desk Brainstorming in Office" (Mizuno K) | 4000×6000 | Pexels License |
+| `images/about-team.jpg` | Feature strip + About page banner | [7792761](https://www.pexels.com/photo/7792761/) — "Office Working Smiling on Meeting" (Yan Krukau) | 6000×4000 | Pexels License |
+| `images/about-main.jpg` | About intro + Home about section | [12903101](https://www.pexels.com/photo/12903101/) — "Employees Sitting at Table in Office Discussing" (Mizuno K) | 3894×5841 | Pexels License |
+| `images/service-market.jpg` | Market Research | [40045541](https://www.pexels.com/photo/40045541/) — African market stall with fresh produce | — | Pexels License |
+| `images/service-consumer.jpg` | Consumer Research | [36827828](https://www.pexels.com/photo/36827828/) — African street market with shoppers | — | Pexels License |
+| `images/service-qualitative.jpg` | Qualitative Research | [30690397](https://www.pexels.com/photo/30690397/) — two women in conversation indoors, Lagos, Nigeria | — | Pexels License |
+| `images/service-quantitative.jpg` | Quantitative Research | [5792867](https://www.pexels.com/photo/5792867/) — man working on laptop | — | Pexels License |
+| `images/service-social.jpg` | Social Research | [7490944](https://www.pexels.com/photo/7490944/) — "Women Sitting on a Black Leather Sofa Having a Conversation" (RDNE Stock) | 6720×4480 | Pexels License |
+| `images/service-monitoring.jpg` | Monitoring & Evaluation | [3894375](https://www.pexels.com/photo/3894375/) — "Women Sitting On A Couch" (PICHA Stock) | 5184×3456 | Pexels License |
+| `images/service-fieldwork.jpg` | Fieldwork & Data Collection | [36827830](https://www.pexels.com/photo/36827830/) — market street scene | — | Pexels License |
+| `images/coverage-africa.jpg` | Coverage section (Home + About) | [30541313](https://www.pexels.com/photo/30541313/) — tea plantation worker | — | Pexels License |
 
 ## Logo & icons
 
@@ -40,7 +42,8 @@ and for provenance). Accessed **1 December 2026**.
 
 - `https://fieldworkafrica.com/brand/fw-mark-red.png` — Fieldwork Africa's own
   hosted brand mark, referenced from Fieldwork Africa's own email design
-  (`google_drive/FWA-email-design-preview.html`). Link target is
+  (`google_drive/FWA-email-design-preview.html`). The mark is hotlinked and
+  hides itself gracefully if unreachable. Link target is
   `https://www.fieldworkafrica.com/` (confirmed by the client; opens in a new
   tab; this is the only Fieldwork Africa branding on the site).
 

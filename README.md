@@ -63,6 +63,27 @@ run **`bash scripts/fetch-fullres.sh`** on any machine with internet access —
 it downloads the exact same photos (verified Pexels IDs), keeps filenames,
 aspect ratios and optimisation, and needs only curl + Pillow.
 
+**Windows:** install [Git for Windows](https://gitforwindows.org/) (includes
+Git Bash and curl) and [Python 3](https://www.python.org/downloads/) with
+Pillow (`py -3 -m pip install pillow`), then run the script from **Git Bash**:
+
+```bash
+bash scripts/fetch-fullres.sh
+```
+
+or from **PowerShell**:
+
+```powershell
+cd C:\path\to\photo
+bash scripts/fetch-fullres.sh
+# if Python is only available as `py`:
+$env:PYTHON="py -3"; bash scripts/fetch-fullres.sh
+```
+
+The script validates every download as a real image before replacing anything
+in `images/`, only ever writes the 13 photo files listed in it, and aborts
+with a clear message if any download fails (leaving `images/` untouched).
+
 ## Fieldwork Africa attribution
 
 The footer carries a subtle **"A product of Fieldwork Africa"** credit with the
@@ -92,8 +113,9 @@ The site is fully static — no PHP, Node.js, or database required.
    `africasurveys.com` and `www.africasurveys.com`. The `.htaccess` redirect
    starts working as soon as the certificate is active.
 5. **Future updates:** re-upload only the changed files (or mirror the whole
-   site over the top). `google_drive/`, `image-search/`, `content/` and
-   `README.md` are development-only and do **not** need uploading.
+   site over the top). `google_drive/`, `image-search/`, `content/`,
+   `screenshots/`, `scripts/` and `README.md` are development-only and do
+   **not** need uploading.
 6. After launch, verify `https://africasurveys.com/sitemap.xml` and submit it
    in Google Search Console.
 

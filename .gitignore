@@ -2,4 +2,6 @@
 google_drive/*.zip
 # Scratch / external reference material
 image-search/
+# Browser QA captures (regenerable test artifacts)
+screenshots/
 google_drive/FWA-email-design-preview.html
