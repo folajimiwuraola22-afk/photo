@@ -104,6 +104,10 @@ identity in the header, hero, services and everywhere else.
 
 The site is fully static — no PHP, Node.js, or database required.
 
+> **Staging first?** A ready-made package — `dist/survey-africa-site.zip`
+> (68 files, verified in both subdomain and subfolder layouts) — and a
+> step-by-step cPanel staging guide are in **`DEPLOY-STAGING.md`**.
+
 1. **Deployment directory:** `public_html` (the domain's document root on
    cPanel). All URLs are relative, so the site also works from a subfolder or
    a subdomain without changes.

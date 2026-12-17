@@ -4,4 +4,6 @@ google_drive/*.zip
 image-search/
 # Browser QA captures (regenerable test artifacts)
 screenshots/
+# Deployment packages (regenerable build artifacts)
+dist/
 google_drive/FWA-email-design-preview.html
