@@ -71,14 +71,18 @@ Pillow (`py -3 -m pip install pillow`), then run the script from **Git Bash**:
 bash scripts/fetch-fullres.sh
 ```
 
-or from **PowerShell**:
+or from **PowerShell** (uses the Bash that Git for Windows installs):
 
 ```powershell
 cd C:\path\to\photo
 bash scripts/fetch-fullres.sh
-# if Python is only available as `py`:
-$env:PYTHON="py -3"; bash scripts/fetch-fullres.sh
+# if `bash` is not on PATH, call it directly:
+& "C:\Program Files\Git\bin\bash.exe" scripts/fetch-fullres.sh
 ```
+
+The script finds Python automatically (`python3`, `python`, or the Windows
+`py -3` launcher) and checks that Pillow is installed before downloading
+anything. Set `$env:PYTHON` only to force a specific interpreter.
 
 The script validates every download as a real image before replacing anything
 in `images/`, only ever writes the 13 photo files listed in it, and aborts
@@ -88,8 +92,11 @@ with a clear message if any download fails (leaving `images/` untouched).
 
 The footer carries a subtle **"A product of Fieldwork Africa"** credit with the
 FWA mark, linking to **https://www.fieldworkafrica.com/** (opens in a new tab).
-The FWA mark is Fieldwork Africa's own hosted asset
-(`fieldworkafrica.com/brand/fw-mark-red.png`, from their email design). This is
+The FWA mark is stored locally as `images/fw-mark.png` (vector master:
+`images/fw-mark.svg`) — the official Fieldwork Africa mark taken from the
+supplied Fieldwork Africa site package (`google_drive/african-panel-website.zip`,
+`images/logo-mark.*`), the same red "FW" mark as their email design
+(`google_drive/FWA-email-design-preview.html`). This is
 the **only** Fieldwork Africa branding on the site — Survey Africa keeps its own
 identity in the header, hero, services and everywhere else.
 

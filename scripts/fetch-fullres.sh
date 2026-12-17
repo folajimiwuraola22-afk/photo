@@ -27,10 +27,22 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-PYTHON="${PYTHON:-python3}"
-command -v curl >/dev/null 2>&1 || { echo "ERROR: curl is required (Git Bash / WSL include it)"; exit 1; }
-command -v $PYTHON >/dev/null 2>&1 || { echo "ERROR: Python 3 not found (tried '$PYTHON'). Install Python 3 or set PYTHON=..."; exit 1; }
-$PYTHON -c "import PIL" 2>/dev/null || { echo "ERROR: Pillow missing. Install with: $PYTHON -m pip install pillow"; exit 1; }
+PYTHON="${PYTHON:-}"
+command -v curl >/dev/null 2>&1 || { echo "ERROR: curl is required (Git Bash / WSL / macOS include it; on Windows use Git Bash)"; exit 1; }
+
+# Resolve the Python 3 interpreter: honour $PYTHON (may be multi-word, e.g.
+# "py -3"), else try python3, then python, then the Windows `py -3` launcher.
+if [ -n "$PYTHON" ]; then
+  read -r -a PY <<< "$PYTHON"
+elif command -v python3 >/dev/null 2>&1; then PY=(python3)
+elif command -v python >/dev/null 2>&1; then PY=(python)
+elif command -v py >/dev/null 2>&1; then PY=(py -3)
+else
+  echo "ERROR: Python 3 not found. Install Python 3 (python.org) or set PYTHON=..."; exit 1
+fi
+command -v "${PY[0]}" >/dev/null 2>&1 || { echo "ERROR: Python launcher '${PY[0]}' not found. Install Python 3 or set PYTHON=..."; exit 1; }
+"${PY[@]}" -c "import sys; sys.exit(0 if sys.version_info[0] >= 3 else 1)" 2>/dev/null || { echo "ERROR: Python 3 required."; exit 1; }
+"${PY[@]}" -c "import PIL" 2>/dev/null || { echo "ERROR: Pillow missing. Install with: ${PY[*]} -m pip install pillow"; exit 1; }
 
 TMP=".fullres-tmp"
 rm -rf "$TMP"; mkdir -p "$TMP"
@@ -63,7 +75,7 @@ fetch service-monitoring   3894375    # Women sitting on a couch (business discu
 fetch service-fieldwork    36827830   # Market street scene
 fetch coverage-africa      30541313   # Tea plantation worker
 
-$PYTHON - <<'PYEOF'
+"${PY[@]}" - <<'PYEOF'
 # Validate ALL downloads first, then re-apply the site's processing:
 # aspect-preserving crop + web optimisation. Only the 13 named files in
 # images/ are written.

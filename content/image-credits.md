@@ -40,10 +40,13 @@ and for provenance). Accessed **1 December 2026**.
 
 ## Fieldwork Africa attribution (footer)
 
-- `https://fieldworkafrica.com/brand/fw-mark-red.png` — Fieldwork Africa's own
-  hosted brand mark, referenced from Fieldwork Africa's own email design
-  (`google_drive/FWA-email-design-preview.html`). The mark is hotlinked and
-  hides itself gracefully if unreachable. Link target is
+- `images/fw-mark.png` (96×96, rendered at 20×20 in the footer) and vector
+  master `images/fw-mark.svg` — Fieldwork Africa's official red "FW" mark,
+  taken from the supplied Fieldwork Africa site package
+  (`google_drive/african-panel-website.zip`, `images/logo-mark.svg`/`.png`);
+  the same mark their email design hotlinks as `fw-mark-red.png`
+  (`google_drive/FWA-email-design-preview.html`). Stored locally — no external
+  image requests. Link target is
   `https://www.fieldworkafrica.com/` (confirmed by the client; opens in a new
   tab; this is the only Fieldwork Africa branding on the site).
 
