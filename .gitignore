@@ -1,0 +1,2 @@
+# Large downloaded reference packages (kept in workspace, not tracked in git)
+google_drive/*.zip
