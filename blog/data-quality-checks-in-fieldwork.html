@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality checks that actually work in the field — Survey Africa</title>
+<meta name="description" content="Spotting careless responses and enumerator drift before they reach your dataset — practical checks we run.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%232B8AD4'/%3E%3Cpath d='M15 30c4-10 14-10 18 0' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='19' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/font-awesome.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <ul class="topbar-info">
+      <li><span class="fa-solid fa-location-dot"></span> Fieldwork across African markets</li>
+      <li><a href="mailto:hello@surveyafrica.example"><span class="fa-solid fa-envelope"></span> hello@surveyafrica.example</a></li>
+      <li><a href="../contact.html#book"><span class="fa-solid fa-calendar-check"></span> Book a Google Meet consultation</a></li>
+    </ul>
+    <div class="topbar-social">
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2B8AD4"/><path d="M15 30c4-10 14-10 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="19" r="5" fill="#fff"/></svg>
+      <span class="brand-name">Survey Africa<span>Research &amp; Fieldwork</span></span>
+    </a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li>
+          <a href="../services.html">Services <span class="fa-solid fa-chevron-down"></span></a>
+          <ul class="nav-dropdown">
+            <li><a href="../services.html#market-research">Market Research</a></li>
+            <li><a href="../services.html#consumer-research">Consumer Research</a></li>
+            <li><a href="../services.html#qualitative-research">Qualitative Research</a></li>
+            <li><a href="../services.html#quantitative-research">Quantitative Research</a></li>
+            <li><a href="../services.html#social-research">Social Research</a></li>
+            <li><a href="../services.html#monitoring-evaluation">Monitoring &amp; Evaluation</a></li>
+            <li><a href="../services.html#fieldwork">Fieldwork &amp; Data Collection</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html">About</a></li>
+        <li class="active"><a href="../insights.html">Insights</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="../contact.html#book"><span class="fa-solid fa-video"></span> Book a Meeting</a>
+      <button class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="offcanvas">
+  <div class="offcanvas-backdrop"></div>
+  <div class="offcanvas-panel">
+    <button class="offcanvas-close" aria-label="Close">&times;</button>
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2B8AD4"/><path d="M15 30c4-10 14-10 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="19" r="5" fill="#fff"/></svg>
+      <span class="brand-name">Survey Africa</span>
+    </a>
+    <ul class="offcanvas-menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../services.html">Services</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../insights.html">Insights</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary" href="../contact.html#book"><span class="fa-solid fa-video"></span> Book a Meeting</a>
+  </div>
+</div>
+
+<section class="section-pad" style="padding-top:64px">
+  <div class="container">
+    <article class="article-wrap">
+      <div class="article-head">
+        <nav class="breadcrumb" style="margin:0 0 22px"><a href="../index.html">Home</a> <span class="fa-solid fa-chevron-right"></span> <a href="../insights.html">Insights</a> <span class="fa-solid fa-chevron-right"></span> <span class="here">Data Quality</span></nav>
+        <div class="eyebrow">Data Quality</div>
+        <h1>Data quality checks that actually work in the field</h1>
+        <div class="meta" style="margin-top:18px">
+          <span><span class="fa-solid fa-calendar"></span> 9 October 2026</span>
+          <span><span class="fa-solid fa-clock"></span> 6 min read</span>
+          <span><span class="fa-solid fa-user"></span> Survey Africa Research Team</span>
+        </div>
+      </div>
+      <img class="article-hero-img" src="../images/service-monitoring.jpg" alt="">
+      <div class="article-body">
+        
+<p>Every research team says data quality matters. Far fewer can describe exactly how it is protected during fieldwork. These are the checks we build into every Survey Africa project — practical measures that catch problems while interviews can still be fixed.</p>
+<h2>Before fieldwork: the instrument is the first checkpoint</h2>
+<p>Most quality problems begin in the questionnaire. Skip patterns that cannot work, double-barrelled questions and unexplained scales create confusion that looks like respondent error later. We run instrument reviews and pilot interviews in the target market before full launch.</p>
+<h2>During fieldwork: monitor the process, not just the totals</h2>
+<h3>Interview duration</h3>
+<p>Completions that are far faster than the pilot average deserve review. Our dashboards flag interviews below the expected duration floor for supervisor follow-up.</p>
+<h3>Back-checks and spot-checks</h3>
+<p>A share of every enumerator's completes is revisited by a different team member — verifying key answers and confirming the interview took place. In-person spot-checks and GPS stamps add another layer where available.</p>
+<h3>Response patterns</h3>
+<p>Straight-lining, extreme-pattern answering and identical open-text responses are flagged automatically and reviewed daily — not at the end of fieldwork when quotas are already closed.</p>
+<blockquote>Quality assurance is not a final report. It is a daily habit during fieldwork.</blockquote>
+<h2>Enumerator drift is real — manage it</h2>
+<p>Even well-trained interviewers drift: paraphrasing questions differently, subtly leading respondents, or skipping probes. Daily debriefs, audio audits (with consent) and ongoing coaching keep the team consistent across the fieldwork window.</p>
+<h2>After fieldwork: clean with documentation</h2>
+<ul>
+  <li>Every excluded interview is logged with a reason, never silently dropped</li>
+  <li>Weighting decisions are documented alongside the raw data</li>
+  <li>Clients receive both the clean dataset and the quality summary</li>
+</ul>
+<p>Data you can use with confidence is the product of dozens of small, boring, consistent checks. That is what good fieldwork looks like — and why it is worth insisting on.</p>
+
+      </div>
+      <div class="article-cta">
+        <div>
+          <h3>Planning a study in Africa?</h3>
+          <p>Book a free Google Meet consultation with our research team.</p>
+        </div>
+        <a class="btn btn-primary" href="../contact.html#book"><span class="fa-solid fa-video"></span> Book a Google Meet</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#3D9BE9"/><path d="M15 30c4-10 14-10 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="19" r="5" fill="#fff"/></svg>
+        <span class="brand-name" style="color:#fff">Survey Africa</span>
+      </a>
+      <p>Reliable surveys, fieldwork and data collection across Africa — connecting you with the right people for better decisions.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="../services.html#market-research">Market Research</a></li>
+        <li><a href="../services.html#consumer-research">Consumer Research</a></li>
+        <li><a href="../services.html#qualitative-research">Qualitative Research</a></li>
+        <li><a href="../services.html#quantitative-research">Quantitative Research</a></li>
+        <li><a href="../services.html#social-research">Social Research</a></li>
+        <li><a href="../services.html#monitoring-evaluation">Monitoring &amp; Evaluation</a></li>
+        <li><a href="../services.html#fieldwork">Fieldwork &amp; Data Collection</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="../about.html">About us</a></li>
+        <li><a href="../about.html#coverage">Coverage</a></li>
+        <li><a href="../insights.html">Insights</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../contact.html#book">Book a meeting</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <ul class="footer-contact">
+        <li><span class="fa-solid fa-envelope"></span><div><strong>Email</strong>hello@surveyafrica.example</div></li>
+        <li><span class="fa-solid fa-phone"></span><div><strong>Phone</strong>+234 (0) 000 0000</div></li>
+        <li><span class="fa-solid fa-calendar-check"></span><div><strong>Meetings</strong>Google Meet consultations, Mon–Fri</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>© <span id="year">2026</span> Survey Africa. All rights reserved.</div>
+    <nav><a href="#">Privacy</a><a href="#">Terms</a></nav>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

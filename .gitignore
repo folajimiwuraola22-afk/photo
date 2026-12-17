@@ -1,2 +1,5 @@
 # Large downloaded reference packages (kept in workspace, not tracked in git)
 google_drive/*.zip
+# Scratch / external reference material
+image-search/
+google_drive/FWA-email-design-preview.html
