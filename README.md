@@ -131,13 +131,11 @@ The site is fully static — no PHP, Node.js, or database required.
 6. After launch, verify `https://africasurveys.com/sitemap.xml` and submit it
    in Google Search Console.
 
-## Legal pages (pending)
+## Legal pages
 
-`privacy.html` and `terms.html` exist as **structural drafts** — visibly marked
-pending, `noindex`, and intentionally **not linked** from any navigation or
-footer. The `[Required]` markers in each page list the exact legal input needed
-(entity details, lawful basis, retention, rights text, governing law). Once
-approved copy is supplied, the pages get their content and the footer links.
+`privacy.html` and `terms.html` are **published** with client-approved copy —
+indexable (no `noindex`), linked from the footer of all 13 pages, and listed in
+`sitemap.xml`. Governing law: Federal Republic of Nigeria.
 
 ## Tech
 

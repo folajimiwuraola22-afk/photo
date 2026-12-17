@@ -1,7 +1,7 @@
 # Deployment Guide — Survey Africa (Namecheap cPanel)
 
 **Package:** `survey-africa-site.zip` (2.1 MB, 68 files at the zip root — extracting it places
-`index.html` directly in the target folder). Audited build: commit `65600b1` on
+`index.html` directly in the target folder). Audited build: commit `ee52234` on
 `arena/550d3022-photo`. Full test evidence, hashes and the Google Drive download link are in
 **`PRODUCTION-AUDIT.md`**. The site is fully static — no PHP, Node.js or database required.
 
@@ -16,7 +16,7 @@ requests (fonts, icons, images and the Fieldwork Africa footer mark are all loca
 | Path | Contents |
 |---|---|
 | `index.html`, `services.html`, `about.html`, `insights.html`, `contact.html` | Main pages |
-| `privacy.html`, `terms.html` | Legal drafts — `noindex`, unlinked, marked "Pending Approval" (unpublished; safe to keep or delete on the server) |
+| `privacy.html`, `terms.html` | Approved policy pages — indexable, linked in every footer, listed in the sitemap |
 | `blog/` | 6 article pages |
 | `css/` | `style.css`, `font-awesome.min.css` |
 | `fonts/` | Plus Jakarta Sans (10 woff2) + Font Awesome 6 (11 files) — self-hosted |
@@ -30,7 +30,7 @@ Never upload: `google_drive/`, `image-search/`, `content/`, `scripts/`, `screens
 ## 2. Upload to production (africasurveys.com)
 
 1. **Download** `survey-africa-site.zip` from the Google Drive link in `PRODUCTION-AUDIT.md`.
-   (Optional integrity check: MD5 `001b4a9ca37bfcff8a3c8b836e8cb776`.)
+   (Optional integrity check: MD5 `a193f13d736197894e4bcfb1ade1bcdb`.)
 2. **cPanel → File Manager** → open `public_html` → **Upload** → select the zip.
 3. Right-click the uploaded zip → **Extract** → extract *here*, so `index.html` lands
    directly in `public_html` (not inside a subfolder).
@@ -53,6 +53,7 @@ Protect it with cPanel **Directory Privacy** if you preview before publishing.
 - [ ] Contact form → confirmation panel with a working `mailto:mail@fieldworkafrica.com` link
 - [ ] Booking widget: open days on calendar → pick slot → fill form → confirmation with `.ics` download + `mailto:` handoff
 - [ ] Footer: phone `+234 805 217 3740`, `mail@fieldworkafrica.com`, "Lagos, Nigeria", small red FW mark + "A product of Fieldwork Africa" linking to `https://www.fieldworkafrica.com/`
+- [ ] Footer Privacy Policy / Terms of Use links open both pages; policy text and lists render correctly
 - [ ] Redirect spot-check: `http://…` → `https://…`; `www.africasurveys.com/…` → `africasurveys.com/…` (301)
 
 ## 4. Configuration notes
@@ -65,9 +66,8 @@ Protect it with cPanel **Directory Privacy** if you preview before publishing.
 - **`robots.txt` / `sitemap.xml` / canonical & Open Graph URLs** reference
   `https://africasurveys.com` — correct for production; after go-live, submit the sitemap in
   Google Search Console.
-- **`privacy.html` / `terms.html`** are deliberately unpublished (noindex, unlinked, marked
-  pending). Delete them from the server if you prefer, or link them once approved copy
-  replaces the drafts. Nothing references them yet.
+- **`privacy.html` / `terms.html`** are the approved, published policy pages: indexable,
+  linked in every footer, and listed in the sitemap (governing law: Nigeria).
 - **Forms are email handoffs (`mailto:`)** — no server-side sending, nothing to configure on
   cPanel. Google Meet links are sent by manual reply email (by design; no automation).
 
@@ -85,6 +85,7 @@ Protect it with cPanel **Directory Privacy** if you preview before publishing.
 2. **Caching**: CSS/JS cached 1 month by design — hard-refresh during review after re-uploads.
 3. **Booking/contact do not send email themselves** — confirmations are manual (mailto
    handoff). No Google Meet links are created automatically.
-4. **Legal pages stay unpublished** until approved copy is supplied.
+4. **Legal pages** carry the client-approved copy and are published (footer-linked,
+   indexable, in the sitemap).
 5. **The Fieldwork Africa credit** is the only external *link* (opens in a new tab); there
    are no external *resource* requests.
