@@ -8,9 +8,9 @@ Design is a faithful re-creation of the MedNic (JoomShaper) template look and la
 
 | Page | File | Contents |
 |---|---|---|
-| Home | `index.html` | Hero slider, services overview, about, coverage, 12 sectors, testimonials, insights, CTA |
+| Home | `index.html` | Hero slider, services overview, about, coverage, 12 areas of work, approach quotes, insights, CTA |
 | Services | `services.html` | All 7 research services in detail |
-| About | `about.html` | Mission/vision, how we work, African coverage |
+| About | `about.html` | Why Survey Africa, how we work, African coverage |
 | Insights | `insights.html` | Blog listing (6 articles) |
 | Contact | `contact.html` | Contact form + **Google Meet booking widget** |
 | Blog posts | `blog/*.html` | 6 research insight articles |
@@ -33,6 +33,61 @@ The "Book a Meeting" flow lives on `contact.html#book`:
 ### Optional: wire the forms to an email service
 
 Both forms currently fall back to `mailto:` (zero backend, works anywhere). To post submissions to a Formspree-style endpoint instead, set `data-endpoint="https://formspree.io/f/XXXX"` on `#contact-form` and `#booking-widget` in `contact.html`, and set your real address in `data-email`.
+
+## Brand assets
+
+| Asset | Files |
+|---|---|
+| Primary horizontal logo | `images/logo-horizontal.svg` (+ `logo-horizontal.png`) |
+| Compact logo | `images/logo-compact.svg` (+ `logo-compact.png`) |
+| Standalone symbol | `images/logo-symbol.svg` (+ `logo-symbol.png`) |
+| Favicon set | `images/favicon.svg`, `images/favicon-32.png`, `images/favicon.ico`, `images/apple-touch-icon.png` |
+
+The symbol is an original "constellation Africa" mark (connected research nodes
+forming an abstract African continent) in the brand blues; the wordmark is
+Plus Jakarta Sans (Outlines are baked into the SVGs, so they render anywhere).
+
+## Photography
+
+All photos are real, human photography from **Pexels** (Pexels License). Full
+source list with photo-page URLs and licences: **`content/image-credits.md`**.
+Section placement rules (market/consumer/qualitative/quantitative/M&E/fieldwork)
+are documented in that file. Download full-resolution originals from the listed
+photo pages and drop them into `images/` (same filenames) to upgrade quality.
+
+## Fieldwork Africa attribution
+
+The footer carries a subtle **"A product of Fieldwork Africa"** credit with the
+FWA mark, linking to `https://fieldworkafrica.com`. Both the logo image URL and
+the link are taken from Fieldwork Africa's own email design
+(`google_drive/FWA-email-design-preview.html`); **confirm them before launch**
+and update the `.fwa-credit` anchors on each page (or the blog template in
+`content/gen_articles.py`) if the official URL differs.
+
+## Deploying to Namecheap cPanel (africasurveys.com)
+
+The site is fully static — no PHP, Node.js, or database required.
+
+1. **Deployment directory:** `public_html` (the domain's document root on
+   cPanel). All URLs are relative, so the site also works from a subfolder or
+   a subdomain without changes.
+2. **Upload:** use cPanel File Manager or SFTP/FTP to copy the site files
+   (`index.html`, `services.html`, `about.html`, `insights.html`, `contact.html`,
+   `blog/`, `css/`, `js/`, `fonts/`, `images/`, `robots.txt`, `sitemap.xml`,
+   `.htaccess`) into `public_html`. **Do not delete unrelated files** already in
+   `public_html` (e.g. anything for email scripts, cgi, or other apps) — upload
+   over the top; only remove files this site owns.
+3. **`.htaccess`** (included): forces HTTPS + `www`→apex redirect, enables
+   compression and caching, turns off directory listing. Apache honours it on
+   cPanel automatically (AllowOverride enabled by default).
+4. **HTTPS:** cPanel → *SSL/TLS Status* → run **AutoSSL** (free) for
+   `africasurveys.com` and `www.africasurveys.com`. The `.htaccess` redirect
+   starts working as soon as the certificate is active.
+5. **Future updates:** re-upload only the changed files (or mirror the whole
+   site over the top). `google_drive/`, `image-search/`, `content/` and
+   `README.md` are development-only and do **not** need uploading.
+6. After launch, verify `https://africasurveys.com/sitemap.xml` and submit it
+   in Google Search Console.
 
 ## Tech
 

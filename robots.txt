@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://africasurveys.com/sitemap.xml

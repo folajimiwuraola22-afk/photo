@@ -31,7 +31,7 @@
 
   --ink:#12304A;
   --ink-2:#2C4A63;
-  --muted:#5B7689;
+  --muted:#52708A;
   --line:#DCEAF5;
   --white:#FFFFFF;
   --gold:#F6A623;
@@ -80,7 +80,7 @@ section{position:relative}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 32px;border-radius:var(--pill);font-family:var(--font);font-size:.95rem;font-weight:700;letter-spacing:.01em;border:2px solid transparent;cursor:pointer;transition:all .28s ease;white-space:nowrap}
-.btn-primary{background:var(--blue-600);color:#fff;border-color:var(--blue-600);box-shadow:0 10px 24px rgba(43,138,212,.32)}
+.btn-primary{background:var(--blue-700);color:#fff;border-color:var(--blue-700);box-shadow:0 10px 24px rgba(43,138,212,.32)}
 .btn-primary:hover{background:var(--blue-800);border-color:var(--blue-800);color:#fff;transform:translateY(-2px);box-shadow:0 16px 32px rgba(43,138,212,.4)}
 .btn-outline{background:transparent;color:var(--blue-700);border-color:var(--blue-300)}
 .btn-outline:hover{background:var(--blue-600);border-color:var(--blue-600);color:#fff;transform:translateY(-2px)}
@@ -106,9 +106,6 @@ section{position:relative}
 .topbar-info{display:flex;flex-wrap:wrap;gap:22px}
 .topbar-info li{display:flex;align-items:center;gap:8px}
 .topbar-info .fa{color:var(--blue-400)}
-.topbar-social{display:flex;gap:14px}
-.topbar-social a{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.72rem;transition:all .25s}
-.topbar-social a:hover{background:var(--blue-500);color:#fff;transform:translateY(-2px)}
 
 .site-header{position:sticky;top:0;z-index:1000;background:#fff;transition:box-shadow .3s}
 .site-header.scrolled{box-shadow:0 8px 28px rgba(18,48,74,.10)}
@@ -263,7 +260,6 @@ section{position:relative}
 .testi-avatars button.active{background:#fff;box-shadow:var(--shadow);border-color:var(--blue-200)}
 .testi-avatars button:hover{background:#fff}
 .testi-quote{background:#fff;border-radius:var(--radius-lg);padding:48px 46px;box-shadow:var(--shadow);position:relative;min-height:330px}
-.testi-quote .stars{color:var(--gold);letter-spacing:3px;font-size:.95rem;margin-bottom:18px}
 .testi-quote blockquote{font-size:clamp(1.08rem,1.8vw,1.32rem);line-height:1.75;color:var(--ink-2);font-weight:500;font-style:italic}
 .testi-quote .mark{position:absolute;top:22px;right:32px;font-size:5.2rem;color:var(--blue-100);font-family:Georgia,serif;line-height:1}
 .testi-quote .attrib{margin-top:26px}
@@ -332,9 +328,6 @@ section{position:relative}
 .footer-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;gap:40px;padding-bottom:56px}
 .footer-brand .brand-name{color:#fff}
 .footer-brand p{color:rgba(255,255,255,.66);margin-top:18px;font-size:.94rem;max-width:300px}
-.footer-social{display:flex;gap:10px;margin-top:22px}
-.footer-social a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .28s}
-.footer-social a:hover{background:var(--blue-500);transform:translateY(-3px)}
 .site-footer h4{color:#fff;font-size:1.02rem;margin-bottom:22px;position:relative;padding-bottom:14px}
 .site-footer h4::after{content:"";position:absolute;left:0;bottom:0;width:36px;height:2px;background:var(--blue-500);border-radius:2px}
 .footer-links li{margin-bottom:11px}
@@ -515,3 +508,12 @@ section{position:relative}
   .form-card{padding:28px 22px}
   .testi-quote{padding:34px 26px}
 }
+
+
+/* ---------- Accessibility & footer credit (Phase 1) ---------- */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--blue-900);color:#fff;padding:12px 22px;border-radius:0 0 12px 0;font-weight:700}
+.skip-link:focus{left:0}
+.footer-credit{display:flex;align-items:center}
+.fwa-credit{display:inline-flex;align-items:center;gap:9px;color:rgba(255,255,255,.62);font-size:.82rem;font-weight:600;transition:color .25s}
+.fwa-credit img{border-radius:5px}
+.fwa-credit:hover{color:#fff}

@@ -19,6 +19,7 @@
     const setOpen = (open) => {
       offcanvas.classList.toggle('open', open);
       toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.style.overflow = open ? 'hidden' : '';
     };
     toggle.addEventListener('click', () => setOpen(!offcanvas.classList.contains('open')));
@@ -79,13 +80,11 @@
     const dataEl = testi.querySelector('#testi-data');
     if (tabs.length && quoteEl && dataEl) {
       const data = JSON.parse(dataEl.textContent);
-      const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
       const render = (i) => {
         const t = data[i];
-        quoteEl.querySelector('.stars').textContent = stars(t.rating || 5);
         quoteEl.querySelector('blockquote').textContent = t.quote;
-        quoteEl.querySelector('.attrib strong').textContent = t.name;
-        quoteEl.querySelector('.attrib span').textContent = t.role;
+        quoteEl.querySelector('.attrib strong').textContent = 'Survey Africa';
+        quoteEl.querySelector('.attrib span').textContent = t.src;
         tabs.forEach((b, k) => b.classList.toggle('active', k === i));
       };
       tabs.forEach((b, k) => b.addEventListener('click', () => render(k)));
