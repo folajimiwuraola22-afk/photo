@@ -96,9 +96,16 @@
         dot.className = 'dot';
         cell.appendChild(dot);
         if (key === selectedDate) cell.classList.add('selected');
+        cell.setAttribute('role', 'button');
+        cell.setAttribute('tabindex', '0');
+        cell.setAttribute('aria-label', 'Select ' + key);
         cell.addEventListener('click', () => selectDate(key));
+        cell.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectDate(key); }
+        });
       } else {
         cell.classList.add('muted');
+        cell.setAttribute('aria-disabled', 'true');
       }
       calDays.appendChild(cell);
     }
@@ -174,7 +181,7 @@
 
   /* ---------- submit: build booking request ---------- */
   const ENDPOINT = root.dataset.endpoint || '';      // optional Formspree-style URL
-  const BOOKING_EMAIL = root.dataset.email || 'hello@surveyafrica.example';
+  const BOOKING_EMAIL = root.dataset.email || 'mail@fieldworkafrica.com';
 
   const buildIcs = (name, org) => {
     const dt = parseISO(selectedDate);
@@ -256,7 +263,7 @@
       '&body=' + encodeURIComponent(body);
 
     // Confirmation UI + .ics download + mailto handoff.
-    download('survey-africa-meeting.ics', buildIcs(name, org));
+    try { download('survey-africa-meeting.ics', buildIcs(name, org)); } catch (err) { /* download unsupported — email handoff still works */ }
     successBox.classList.add('show');
     successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     successBox.dataset.mailto = mailto;

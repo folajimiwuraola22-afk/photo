@@ -47,22 +47,30 @@ The symbol is an original "constellation Africa" mark (connected research nodes
 forming an abstract African continent) in the brand blues; the wordmark is
 Plus Jakarta Sans (Outlines are baked into the SVGs, so they render anywhere).
 
+## Contact details (confirmed)
+
+- Email: [mail@fieldworkafrica.com](mailto:mail@fieldworkafrica.com) (contact form, booking handoff, all pages)
+- Phone: [+234 805 217 3740](tel:+2348052173740) (clickable `tel:` link)
+- Location: Lagos, Nigeria
+
 ## Photography
 
 All photos are real, human photography from **Pexels** (Pexels License). Full
 source list with photo-page URLs and licences: **`content/image-credits.md`**.
 Section placement rules (market/consumer/qualitative/quantitative/M&E/fieldwork)
-are documented in that file. Download full-resolution originals from the listed
-photo pages and drop them into `images/` (same filenames) to upgrade quality.
+are documented in that file. To upgrade the current preview-resolution files to full-resolution originals,
+run **`bash scripts/fetch-fullres.sh`** on any machine with internet access —
+it downloads the exact same photos (verified Pexels IDs), keeps filenames,
+aspect ratios and optimisation, and needs only curl + Pillow.
 
 ## Fieldwork Africa attribution
 
 The footer carries a subtle **"A product of Fieldwork Africa"** credit with the
-FWA mark, linking to `https://fieldworkafrica.com`. Both the logo image URL and
-the link are taken from Fieldwork Africa's own email design
-(`google_drive/FWA-email-design-preview.html`); **confirm them before launch**
-and update the `.fwa-credit` anchors on each page (or the blog template in
-`content/gen_articles.py`) if the official URL differs.
+FWA mark, linking to **https://www.fieldworkafrica.com/** (opens in a new tab).
+The FWA mark is Fieldwork Africa's own hosted asset
+(`fieldworkafrica.com/brand/fw-mark-red.png`, from their email design). This is
+the **only** Fieldwork Africa branding on the site — Survey Africa keeps its own
+identity in the header, hero, services and everywhere else.
 
 ## Deploying to Namecheap cPanel (africasurveys.com)
 
@@ -88,6 +96,14 @@ The site is fully static — no PHP, Node.js, or database required.
    `README.md` are development-only and do **not** need uploading.
 6. After launch, verify `https://africasurveys.com/sitemap.xml` and submit it
    in Google Search Console.
+
+## Legal pages (pending)
+
+`privacy.html` and `terms.html` exist as **structural drafts** — visibly marked
+pending, `noindex`, and intentionally **not linked** from any navigation or
+footer. The `[Required]` markers in each page list the exact legal input needed
+(entity details, lawful basis, retention, rights text, governing law). Once
+approved copy is supplied, the pages get their content and the footer links.
 
 ## Tech
 

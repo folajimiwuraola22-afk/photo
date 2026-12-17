@@ -5,10 +5,11 @@ All photography on this website is sourced from **Pexels** and is used under the
 projects, no attribution required; attribution recorded here as good practice
 and for provenance). Accessed **1 December 2026**.
 
-> Note: the versions currently in `images/` were captured at preview resolution
-> (approx. 500–1125 px). For full-resolution originals, download from the photo
-> pages below (free, no account needed for standard sizes) and replace the files
-> in `images/` using the same filenames.
+> Note: the versions currently in `images/` are preview-resolution (approx.
+> 500–1125 px, the build sandbox blocks direct CDN downloads). Run
+> **`bash scripts/fetch-fullres.sh`** to replace all 13 with full-resolution
+> originals of the **exact same photos** (verified Pexels photo IDs), keeping
+> filenames, aspect ratios and web optimisation.
 
 | Site file | Used for | Pexels photo page | License |
 |---|---|---|---|
@@ -39,9 +40,9 @@ and for provenance). Accessed **1 December 2026**.
 
 - `https://fieldworkafrica.com/brand/fw-mark-red.png` — Fieldwork Africa's own
   hosted brand mark, referenced from Fieldwork Africa's own email design
-  (`google_drive/FWA-email-design-preview.html`). Link target
-  `https://fieldworkafrica.com` is taken from the same source; confirm both
-  before launch and update the footer links if the official URL differs.
+  (`google_drive/FWA-email-design-preview.html`). Link target is
+  `https://www.fieldworkafrica.com/` (confirmed by the client; opens in a new
+  tab; this is the only Fieldwork Africa branding on the site).
 
 ## Not used
 
